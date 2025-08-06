@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhendra Dutta - MERN Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #ecf0f1;
+            color: #2c3e50;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: #3498db;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+            transform: scale(1.1);
+        }
+
+        .toggle-btn {
+            display: none;
+            font-size: 1.8rem;
+            color: #ecf0f1;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        #home {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: #ecf0f1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0.3;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        #home p {
+            font-size: 1.6rem;
+            animation: slideUp 1.2s ease;
+        }
+
+        #about {
+            background: #ecf0f1;
+            text-align: center;
+        }
+
+        #about img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            animation: zoomIn 1s ease;
+            border: 6px solid #3498db;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+        }
+
+        #experience {
+            background: #2c3e50;
+            color: #ecf0f1;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .experience-card {
+            background: #34495e;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: left;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.5s ease forwards;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(0);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #skills {
+            background: #ecf0f1;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.5s ease forwards;
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+        }
+
+        #projects {
+            background: #2c3e50;
+            color: #ecf0f1;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #34495e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: zoomIn 0.5s ease forwards;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #contact {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: #ecf0f1;
+            text-align: center;
+        }
+
+        .contact-links a {
+            color: #2c3e50;
+            margin: 0 1.5rem;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: #ecf0f1;
+            transform: scale(1.2);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Scroll Animation Trigger */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: none !important;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            animation: slideUp 0.8s ease;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #home h1 {
+                font-size: 2.8rem;
+            }
+
+            #home p {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #2c3e50;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .toggle-btn {
+                display: block;
+            }
+
+            .experience-grid, .project-grid, .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Shubhendra Dutta</div>
+            <button class="toggle-btn" aria-label="Toggle Menu">☰</button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home">
+        <h1>Shubhendra Dutta</h1>
+        <p>Freelance MERN Stack Developer | Crafting Scalable & Modern Web Solutions</p>
+    </section>
+
+    <section id="about" class="animate-on-scroll">
+        <h2>About Me</h2>
+        <img src="raj.jpeg" alt="Shubhendra Dutta">
+        <p>I'm Shubhendra Dutta, a dedicated freelance MERN stack developer with a passion for building innovative and user-friendly web applications. Specializing in MongoDB, Express.js, React, and Node.js, I deliver high-quality, scalable solutions tailored to client needs.</p>
+    </section>
+
+    <section id="experience" class="animate-on-scroll">
+        <h2>Experience</h2>
+        <div class="experience-grid">
+            <div class="experience-card" style="animation-delay: 0.1s;">
+                <h3>Freelance MERN Developer</h3>
+                <p><strong>2022 - Present</strong></p>
+                <p>Developed and deployed multiple full-stack web applications for clients across various industries, including e-commerce and productivity tools. Focused on responsive design and optimized backend performance.</p>
+            </div>
+            <div class="experience-card" style="animation-delay: 0.2s;">
+                <h3>Web App Consultant</h3>
+                <p><strong>2021 - 2022</strong></p>
+                <p>Collaborated with startups to design and implement MERN-based solutions, including real-time dashboards and user authentication systems.</p>
+            </div>
+            <div class="experience-card" style="animation-delay: 0.3s;">
+                <h3>Frontend Developer (Freelance)</h3>
+                <p><strong>2020 - 2021</strong></p>
+                <p>Built dynamic React interfaces for small businesses, integrating APIs and optimizing user experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="animate-on-scroll">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card" style="animation-delay: 0.1s;">MongoDB</div>
+            <div class="skill-card" style="animation-delay: 0.2s;">Express.js</div>
+            <div class="skill-card" style="animation-delay: 0.3s;">React</div>
+            <div class="skill-card" style="animation-delay: 0.4s;">Node.js</div>
+            <div class="skill-card" style="animation-delay: 0.5s;">JavaScript</div>
+            <div class="skill-card" style="animation-delay: 0.6s;">HTML & CSS</div>
+            <div class="skill-card" style="animation-delay: 0.7s;">REST APIs</div>
+            <div class="skill-card" style="animation-delay: 0.8s;">Git</div>
+        </div>
+    </section>
+
+    <section id="projects" class="animate-on-scroll">
+        <h2>Projects</h2>
+        <div class="project-grid">
+            <div class="project-card" style="animation-delay: 0.1s;">
+                <h3>E-Commerce Platform</h3>
+                <p>A full-stack MERN application with user authentication, product management, and Stripe payment integration.</p>
+            </div>
+            <div class="project-card" style="animation-delay: 0.2s;">
+                <h3>Task Manager</h3>
+                <p>A React-based task management app with MongoDB backend for real-time task tracking and notifications.</p>
+            </div>
+            <div class="project-card" style="animation-delay: 0.3s;">
+                <h3>Social Media Dashboard</h3>
+                <p>A Node.js and Express-powered dashboard with React frontend for social media analytics and insights.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="animate-on-scroll">
+        <h2>Contact Me</h2>
+        <p>Let's collaborate! Reach out for freelance projects or opportunities.</p>
+        <div class="contact-links">
+            <a href="mailto:shubhendra@example.com">Email</a>
+            <a href="https://linkedin.com/in/shubhendra-dutta" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Shubhendra12-collab" target="_blank">GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shubhendra Dutta. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Toggle Menu for Mobile
+        const toggleBtn = document.querySelector('.toggle-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        toggleBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            toggleBtn.textContent = navLinks.classList.contains('active') ? '✖' : '☰';
+        });
+
+        // Scroll Animation
+        const sections = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    toggleBtn.textContent = '☰';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
